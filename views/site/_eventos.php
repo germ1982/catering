@@ -15,7 +15,8 @@ use yii\helpers\StringHelper;
 ?>
 <div class="eventos-grilla">
     <?php foreach ($eventos as $e): ?>
-        <a class="evento-tarjeta caja" href="<?= Html::encode($e->url) ?>">
+        <div class="evento-tarjeta caja">
+        <a class="evento-enlace" href="<?= Html::encode($e->url) ?>">
             <span class="evento-foto">
                 <?php if ($e->miniatura): ?>
                     <img src="<?= Html::encode(Fotos::url($e->imagen)) ?>" alt="" loading="lazy">
@@ -32,5 +33,9 @@ use yii\helpers\StringHelper;
                 <?php if ($e->precio !== null): ?><em class="precio"><?= Evento::pesos($e->precio) ?> <small><?= Html::encode($e->unidad) ?></small></em><?php endif; ?>
             </span>
         </a>
+        <?php if (!Yii::$app->user->isGuest): ?>
+            <?= Html::a('<i class="bi bi-pencil"></i> Editar', ['/panel/agenda/editar', 'id' => $e->id], ['class' => 'btn btn-sm btn-primario evento-editar']) ?>
+        <?php endif; ?>
+        </div>
     <?php endforeach; ?>
 </div>

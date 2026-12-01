@@ -47,7 +47,8 @@ $mensaje = '¡Hola! Quiero encargar: ' . $evento->titulo . ' del ' . $evento->cu
                     <?= Html::a('Contactanos para encargar', ['/site/contacto'], ['class' => 'btn btn-lg btn-primario']) ?>
                 <?php endif; ?>
                 <?php if (!Yii::$app->user->isGuest): ?>
-                    <?= Html::a('<i class="bi bi-pencil"></i> Ver en la agenda', ['/panel/agenda/ver', 'id' => $evento->id], ['class' => 'btn btn-lg btn-contorno']) ?>
+                    <?= Html::a('<i class="bi bi-pencil"></i> Editar', ['/panel/agenda/editar', 'id' => $evento->id], ['class' => 'btn btn-lg btn-contorno']) ?>
+                    <?= Html::a('<i class="bi bi-calendar3"></i> Ver encargos', ['/panel/agenda/ver', 'id' => $evento->id], ['class' => 'btn btn-lg btn-contorno']) ?>
                 <?php endif; ?>
             </div>
             <?= $this->render('//layouts/_compartir', ['url' => $evento->urlCompartir, 'titulo' => $evento->titulo]) ?>

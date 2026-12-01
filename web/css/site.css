@@ -174,8 +174,11 @@ h1, h2, h3, h4, .h3, .h4, .h5, .marca { font-family: var(--fuente-titulos), Geor
 .eventos-grilla > * { flex: 0 0 100%; }
 @media (min-width: 576px) { .eventos-grilla > * { flex-basis: calc(50% - .625rem); } }
 @media (min-width: 992px) { .eventos-grilla > * { flex-basis: calc(25% - .95rem); } }
-.evento-tarjeta { display: flex; flex-direction: column; padding: 0; overflow: hidden; color: var(--texto); transition: transform .25s; }
-.evento-tarjeta:hover { color: var(--texto); transform: translateY(-4px); }
+.evento-tarjeta { position: relative; padding: 0; overflow: hidden; transition: transform .25s; }
+.evento-tarjeta:hover { transform: translateY(-4px); }
+.evento-enlace { display: flex; flex-direction: column; height: 100%; color: var(--texto); }
+.evento-enlace:hover { color: var(--texto); }
+.evento-editar { position: absolute; top: .6rem; right: .6rem; z-index: 2; }
 .evento-foto { position: relative; display: block; aspect-ratio: 4 / 3; }
 .evento-foto img { width: 100%; height: 100%; object-fit: cover; }
 .evento-fecha { position: absolute; top: .7rem; left: .7rem; display: flex; flex-direction: column; align-items: center; min-width: 3.4rem; padding: .35rem .5rem; border-radius: var(--radio); background: var(--primario); color: var(--primario-texto); line-height: 1.1; text-transform: uppercase; font-size: .75rem; font-weight: 600; }
