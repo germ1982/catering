@@ -80,6 +80,9 @@ $config = [
                 'nosotros' => 'site/nosotros',
                 'contacto' => 'site/contacto',
                 'ingresar' => 'site/ingresar',
+                'proximos' => 'site/proximos',
+                'proximo/<id:\d+>-<slug:[\w\-]*>/foto.jpg' => 'site/tarjeta-evento',
+                'proximo/<id:\d+>-<slug:[\w\-]*>' => 'site/proximo',
                 'salir' => 'site/salir',
                 // Links para compartir: terminan en .jpg para que el filtro anti-robots de
                 // InfinityFree deje pasar a WhatsApp/Facebook (ver SiteController::actionTarjeta)

@@ -7,6 +7,9 @@ Yii2 basic, MySQL/MariaDB y Bootstrap 5.
 
 - **Portada** con carrusel de banners, especialidades, "Así de simple" (pasos), eventos, servicios, el chef, bebidas, alquiler, galería y contacto.
 - **Carta** por grupos (Entradas, Principales, Postres…) con **"Tu pedido"**: el visitante agrega platos y bebidas y lo manda por WhatsApp. El pedido queda en su navegador; no se guarda en el servidor.
+- **Agenda** (solo con sesión): calendario mensual con eventos públicos y privados, para saber qué días están libres.
+- **Novedades** en la portada (plato del día, locro, asado…): los públicos desaparecen solos cuando pasa la fecha. Los privados no se ven nunca en el sitio.
+- **Encargos** de cada evento público (quién, cuánto, si pagó y si se entregó) y **Clientes** con su teléfono e historial.
 - **Pedido de presupuesto** para eventos (tipo, fecha, personas, qué incluir), que también sale por WhatsApp.
 - Compartir por WhatsApp y Facebook con vista previa.
 - 6 estilos (Parrilla, Gala, Gala Noche, Campo, Mercado y Ejecutivo). Solo quien inicia sesión puede cambiarlo, con el botón **Estilo**.
@@ -20,6 +23,8 @@ No hay roles: quien inicia sesión puede editar todo.
 
 | Sección del panel | Qué se edita |
 |---|---|
+| Agenda | Eventos públicos y privados, y sus encargos |
+| Clientes | Datos de contacto, encargos, eventos contratados y lo que deben |
 | Comidas y servicios | Tarjetas de comidas, servicios, eventos, alquiler y bebidas: foto, textos, precio, grupo, destacado, visible |
 | Banners de portada | Imágenes grandes (con versión para celular), textos y botón |
 | Textos y secciones | Título, subtítulo, texto, imagen, orden y visibilidad de cada bloque |

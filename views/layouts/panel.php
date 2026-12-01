@@ -13,6 +13,8 @@ use yii\helpers\Html;
 $usuario = Yii::$app->user->identity;
 $actual = Yii::$app->controller->id;
 $menu = [
+    ['agenda', 'bi-calendar3', 'Agenda'],
+    ['cliente', 'bi-person-lines-fill', 'Clientes'],
     ['item', 'bi-grid-3x3-gap', 'Comidas y servicios'],
     ['banner', 'bi-image', 'Banners de portada'],
     ['seccion', 'bi-card-text', 'Textos y secciones'],

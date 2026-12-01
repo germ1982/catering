@@ -4,6 +4,7 @@ namespace app\controllers;
 
 use app\models\Ajustes;
 use app\models\Banner;
+use app\models\Evento;
 use app\models\Foto;
 use app\models\Item;
 use app\models\LoginForm;
@@ -39,6 +40,7 @@ class SiteController extends Controller
             'banners' => Banner::find()->where(['activo' => 1])->orderBy(['orden' => SORT_ASC, 'id' => SORT_ASC])->all(),
             'secciones' => Seccion::todas(),
             'destacados' => $destacados,
+            'proximos' => Evento::proximos()->limit(4)->all(),
             'fotos' => Foto::ordenadas(8),
         ]);
     }
@@ -60,6 +62,32 @@ class SiteController extends Controller
         $otros = Item::visibles()->andWhere(['seccion' => $item->seccion])->andWhere(['<>', 'id', $item->id])->limit(3)->all();
 
         return $this->render('item', ['item' => $item, 'otros' => $otros]);
+    }
+
+    public function actionProximos()
+    {
+        return $this->render('proximos', ['bloque' => $this->visible('proximos'), 'eventos' => Evento::proximos()->all()]);
+    }
+
+    public function actionProximo(int $id, string $slug = '')
+    {
+        return $this->render('proximo', ['evento' => $this->buscarEvento($id)]);
+    }
+
+    /** Vista previa para compartir un evento anunciado */
+    public function actionTarjetaEvento(int $id)
+    {
+        $sitio = Ajustes::actual();
+        $evento = $this->buscarEvento($id);
+        Yii::$app->response->headers->set('X-Robots-Tag', 'noindex');
+
+        return $this->renderPartial('tarjeta', [
+            'sitio' => $sitio,
+            'titulo' => $evento->titulo . ($evento->precio !== null ? ' · ' . Evento::pesos($evento->precio) : ''),
+            'descripcion' => StringHelper::truncate(trim($evento->cuando . '. ' . $evento->descripcion), 180),
+            'imagen' => $evento->imagen ?: $sitio->logo,
+            'destino' => $evento->getUrl(true),
+        ]);
     }
 
     public function actionGaleria()
@@ -132,6 +160,18 @@ class SiteController extends Controller
         }
 
         return $bloque;
+    }
+
+    /** Solo los anunciados: ni los privados, ni los cancelados, ni los de fechas pasadas */
+    private function buscarEvento(int $id): Evento
+    {
+        $this->visible('proximos');
+        $evento = Evento::proximos()->andWhere(['id' => $id])->one();
+        if (!$evento) {
+            throw new NotFoundHttpException('Este evento ya pasó o no está disponible.');
+        }
+
+        return $evento;
     }
 
     private function buscarItem(int $id): Item

@@ -16,7 +16,7 @@ $this->title = 'Editar: ' . $modelo->titulo;
 <?= $form->field($modelo, 'subtitulo')->textInput(['maxlength' => true]) ?>
 <?php $campo = $form->field($modelo, 'texto')->textarea(['rows' => 7]); ?>
 <?= $modelo->clave === 'pasos' ? $campo->hint('Un paso por línea, así: Título del paso: explicación.') : $campo ?>
-<?php if (!in_array($modelo->clave, ['pasos', 'galeria', 'contacto'], true)): ?>
+<?php if (!in_array($modelo->clave, ['pasos', 'galeria', 'contacto', 'proximos'], true)): ?>
     <?= $this->render('//layouts/_imagen', ['form' => $form, 'modelo' => $modelo, 'atributo' => 'imagenNueva',
         'ayuda' => $modelo->clave === 'nosotros' ? 'La foto del chef.' : 'Fondo del encabezado de la página de esta sección.']) ?>
 <?php endif; ?>

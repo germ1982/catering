@@ -15,7 +15,8 @@ $actual = Yii::$app->request->get('seccion');
 $otras = ['galeria' => 'Galería', 'nosotros' => 'Nosotros', 'contacto' => 'Contacto'];
 $menu = [];
 foreach (Seccion::todas() as $clave => $s) {
-    if (!$s->visible || $clave === 'pasos') {
+    // "Novedades" vive en la portada; "pasos" no tiene página
+    if (!$s->visible || in_array($clave, ['pasos', 'proximos'], true)) {
         continue;
     }
     $tarjetas = Yii::$app->params['secciones'][$clave] ?? null;
@@ -47,6 +48,7 @@ foreach (Seccion::todas() as $clave => $s) {
                     <?php endforeach; ?>
                     <?php if (!Yii::$app->user->isGuest): ?>
                         <li class="nav-item ms-xl-2"><?= Html::a('<i class="bi bi-pencil-square"></i> Panel', ['/panel/item/index'], ['class' => 'btn btn-sm btn-primario']) ?></li>
+                        <li class="nav-item"><?= Html::a('<i class="bi bi-calendar3"></i> <span class="d-xl-none">Agenda</span>', ['/panel/agenda/index'], ['class' => 'nav-link', 'title' => 'Agenda', 'aria-label' => 'Agenda']) ?></li>
                         <li class="nav-item">
                             <button type="button" class="btn btn-link nav-link" data-bs-toggle="modal" data-bs-target="#estilos" title="Estilo" aria-label="Estilo"><i class="bi bi-palette"></i> <span class="d-xl-none">Estilo</span></button>
                         </li>

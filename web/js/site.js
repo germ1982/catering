@@ -285,5 +285,32 @@ window.Sitio = (function () {
         destino.dispatchEvent(new Event('change', { bubbles: true }));
     });
 
+    /* ---------- Agenda ---------- */
+
+    /* Cada tipo de evento muestra sus propios campos */
+    function mostrarCamposEvento() {
+        var elegido = document.querySelector('.form-evento input[type=radio]:checked');
+        if (!elegido) { return; }
+        document.querySelectorAll('.form-evento [data-solo]').forEach(function (bloque) {
+            bloque.classList.toggle('d-none', bloque.getAttribute('data-solo').split(' ').indexOf(elegido.value) < 0);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', mostrarCamposEvento);
+
+    document.addEventListener('change', function (e) {
+        if (e.target.matches('.form-evento input[type=radio]')) { mostrarCamposEvento(); }
+
+        /* Al elegir un cliente ya cargado se completa su teléfono (o su nombre) */
+        var dato = e.target.getAttribute && e.target.getAttribute('data-cliente');
+        if (!dato || !e.target.list) { return; }
+        var iguales = Array.prototype.filter.call(e.target.list.options, function (o) { return o.value === e.target.value; });
+        var otro = dato === 'nombre' ? 'telefono' : 'nombre';
+        var destino = e.target.form.querySelector('[data-cliente="' + otro + '"]');
+        if (iguales.length === 1 && destino && !destino.value) {
+            destino.value = iguales[0].getAttribute('data-' + otro) || '';
+        }
+    });
+
     return { mensaje: mensaje };
 })();

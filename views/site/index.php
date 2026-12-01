@@ -8,6 +8,7 @@
  * @var app\models\Seccion[] $secciones
  * @var array<string, app\models\Item[]> $destacados
  * @var app\models\Foto[] $fotos
+ * @var app\models\Evento[] $proximos
  */
 
 use app\components\Fotos;
@@ -68,7 +69,7 @@ $alterno = false;
 <?php foreach ($secciones as $clave => $bloque): ?>
     <?php
     $oferta = Yii::$app->params['secciones'][$clave] ?? null;
-    if (!$bloque->visible || ($oferta && empty($destacados[$clave])) || ($clave === 'galeria' && !$fotos)) {
+    if (!$bloque->visible || ($oferta && empty($destacados[$clave])) || ($clave === 'galeria' && !$fotos) || ($clave === 'proximos' && !$proximos)) {
         continue;
     }
     $alterno = !$alterno;
@@ -77,6 +78,11 @@ $alterno = false;
         <div class="container">
             <?php if ($clave === 'nosotros'): ?>
                 <?= $this->render('_nosotros', ['bloque' => $bloque, 'etiqueta' => 'h2']) ?>
+
+            <?php elseif ($clave === 'proximos'): ?>
+                <?= $this->render('_titulo', ['bloque' => $bloque, 'etiqueta' => 'h2']) ?>
+                <?= $this->render('_eventos', ['eventos' => $proximos]) ?>
+                <div class="text-center mt-4"><?= Html::a('Ver todas las fechas <i class="bi bi-arrow-right"></i>', ['/site/proximos'], ['class' => 'btn btn-contorno']) ?></div>
 
             <?php elseif ($clave === 'pasos'): ?>
                 <?= $this->render('_titulo', ['bloque' => $bloque, 'etiqueta' => 'h2']) ?>
