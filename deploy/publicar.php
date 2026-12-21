@@ -374,6 +374,8 @@ class DestinoFtp extends Destino
             sleep($intento);   // InfinityFree a veces corta: se reconecta y reintenta
             @ftp_close($this->ftp);
             $this->conectar();
+            // Un corte deja el archivo a medio subir y bloqueado ("Permission denied"): se borra y se sube de nuevo
+            @ftp_delete($this->ftp, $ruta);
         }
         throw new RuntimeException("no se pudo subir {$remoto}");
     }
