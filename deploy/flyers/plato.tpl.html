@@ -35,7 +35,19 @@
     .precio b { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 118px; line-height: 1.05; }
     .precio b i { font-style: normal; font-size: 70px; vertical-align: 26px; margin-right: 6px; color: #a67a22; }
     .precio small { font-style: italic; font-weight: 700; font-size: 38px; margin-top: -8px; color: #7a1a2a; }
-    .sin-esp { min-height: 0; }
+    .foto { width: 576px; height: 360px; margin: 14px 0 6px; border: 4px solid var(--oro); border-radius: 26px; overflow: hidden;
+        box-shadow: 0 0 0 8px rgba(217, 169, 63, .28), 0 16px 34px rgba(0, 0, 0, .55); background: #2e030b; }
+    .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .con-foto .reserva { font-size: 36px; }
+    .con-foto .navidad { font-size: 84px; line-height: 1; }
+    .con-foto .filete { margin: 0 0 10px; }
+    .con-foto .precio { padding: 4px 56px 8px; }
+    .con-foto .precio b { font-size: 88px; }
+    .con-foto .precio b i { font-size: 52px; vertical-align: 20px; }
+    .con-foto .precio small { font-size: 32px; margin-top: -6px; }
+    .con-foto .pie { margin-top: 18px; }
+    .con-foto .pie .no { font-size: 34px; }
+    .con-foto .consultas b { font-size: 46px; }
     .pie { margin-top: 26px; }
     .pie .no { font-style: italic; font-weight: 600; font-size: 38px; }
     .consultas { display: inline-flex; align-items: center; gap: 20px; margin-top: 8px; padding: 10px 40px 10px 14px; background: rgba(0, 0, 0, .25); border: 2px solid var(--oro); border-radius: 70px; }
@@ -44,7 +56,7 @@
     .consultas b { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 50px; letter-spacing: .02em; }
 </style>
 </head>
-<body>
+<body class="{{clase}}">
 <svg width="0" height="0" style="position:absolute"><defs>
     <radialGradient id="bola" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".45" stop-color="#c0182f"/><stop offset="1" stop-color="#5e0714"/></radialGradient>
     <radialGradient id="bolaoro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#d9a93f"/><stop offset="1" stop-color="#7a5210"/></radialGradient>
@@ -97,7 +109,8 @@
 <div class="contenido">
     <div class="reserva">Reservá tu comida para</div>
     <div class="navidad oro">Navidad y Año Nuevo</div>
-    <svg class="cloche" width="120" height="86" viewBox="0 0 120 86" fill="none">
+    {{foto}}
+    <svg class="cloche" style="{{sin-cloche}}" width="120" height="86" viewBox="0 0 120 86" fill="none">
         <circle cx="60" cy="10" r="7" fill="url(#orocampana)"/>
         <path d="M14 66 C 14 30 34 18 60 18 C 86 18 106 30 106 66 Z" fill="url(#orocampana)"/>
         <path d="M30 52 C 32 38 42 30 54 28" stroke="rgba(255,255,255,.7)" stroke-width="4" fill="none" stroke-linecap="round"/>

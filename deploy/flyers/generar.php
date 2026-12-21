@@ -39,7 +39,16 @@ foreach ($platos as [$slug, $nombre, $precio, $unidad]) {
     }
     $largo = mb_strlen($nombre);
     $tamano = $largo > 20 ? 150 : ($largo > 15 ? 175 : 210);
+    // Si hay una foto del plato en deploy/flyers/fotos/<plato>.jpg, el flyer la lleva
+    $foto = "$carpeta/fotos/$slug.jpg";
+    $conFoto = is_file($foto);
+    if ($conFoto) {
+        $tamano = (int)($tamano * .66);
+    }
     $html = strtr($plantilla, [
+        '{{clase}}' => $conFoto ? 'con-foto' : '',
+        '{{foto}}' => $conFoto ? '<div class="foto"><img src="file:///' . str_replace('\\', '/', $foto) . '" alt=""></div>' : '',
+        '{{sin-cloche}}' => $conFoto ? 'display:none' : '',
         '{{nombre}}' => htmlspecialchars($nombre),
         '{{precio}}' => $precio,
         '{{unidad}}' => $unidad !== '' ? '<small>' . htmlspecialchars($unidad) . '</small>' : '',

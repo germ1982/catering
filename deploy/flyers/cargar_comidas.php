@@ -2,8 +2,8 @@
 
 /**
  * Carga en Comidas una tarjeta por plato de Navidad, con su flyer como foto y su precio.
- * Es para la base LOCAL (usa el .env de esta PC). En el sitio publicado se cargan desde el panel:
- * Comidas y servicios → Agregar, con la imagen de deploy/flyers/comidas/.
+ * Es para la base LOCAL. En el sitio publicado las tarjetas las carga la migración m261221_000006
+ * (usa los JPG de migrations/navidad/, copiados de deploy/flyers/comidas/).
  *
  *   C:\xampp\php\php.exe deploy/flyers/cargar_comidas.php
  *
