@@ -12,7 +12,7 @@ Yii2 basic, MySQL/MariaDB y Bootstrap 5.
 - **Encargos** de cada evento público (quién, cuánto, si pagó y si se entregó) y **Clientes** con su teléfono e historial.
 - **Pedido de presupuesto** para eventos (tipo, fecha, personas, qué incluir), que también sale por WhatsApp.
 - Compartir por WhatsApp y Facebook con vista previa.
-- 6 estilos (Parrilla, Gala, Gala Noche, Campo, Mercado y Ejecutivo). Solo quien inicia sesión puede cambiarlo, con el botón **Estilo**.
+- 8 estilos (Parrilla, Gala, Gala Noche, Campo, Mercado, Navidad, Navidad Noche y Ejecutivo). Solo quien inicia sesión puede cambiarlo, con el botón **Estilo**.
 - Reutilizable para otro negocio: nombre, textos, contacto, opciones del presupuesto, fotos y estilo están en la base, no en el código.
 
 Los botones de pedido y consulta por WhatsApp aparecen cuando se carga el número en el panel.

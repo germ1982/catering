@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Flyer Navidad y Año Nuevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+        --vino: #6b0d1d; --vino-oscuro: #35040d; --crema: #fbf1da; --oro: #d9a93f;
+        --oro-claro: #f8e3a1; --oro-oscuro: #9a6a17;
+    }
+    html, body { width: 1080px; height: 1920px; background: #200208; }
+    body { position: relative; overflow: hidden; font-family: 'Cormorant Garamond', serif; color: var(--oro-claro); }
+
+    /* Fondo: vino con brillos dorados */
+    .fondo { position: absolute; inset: 0;
+        background:
+            radial-gradient(circle at 50% 8%, rgba(255, 214, 120, .30), transparent 38%),
+            radial-gradient(circle at 12% 62%, rgba(214, 60, 60, .28), transparent 40%),
+            radial-gradient(circle at 92% 82%, rgba(214, 60, 60, .30), transparent 38%),
+            linear-gradient(180deg, #7d1024 0%, #55091a 45%, #2e030b 100%); }
+    .luces { position: absolute; inset: 0; }
+    .luces i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 224, 150, .85), rgba(255, 200, 90, 0) 70%); }
+    .estrella { position: absolute; width: 26px; height: 26px; background: #ffe9a8; opacity: .9;
+        clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+
+    /* Marco dorado de todo el flyer */
+    .marco { position: absolute; inset: 26px; border: 3px solid var(--oro); border-radius: 6px; box-shadow: inset 0 0 0 8px rgba(0,0,0,0), inset 0 0 0 11px rgba(217, 169, 63, .35); pointer-events: none; }
+
+    .oro { background: linear-gradient(180deg, #fff6cf 0%, #f0c95c 38%, #b8801f 56%, #f6df93 80%, #d9a93f 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .55)); }
+
+    svg.adorno { position: absolute; }
+
+    /* Encabezado */
+    .cabecera { position: absolute; top: 118px; left: 0; right: 0; text-align: center; }
+    .intro { font-style: italic; font-weight: 600; font-size: 38px; line-height: 1.2; color: var(--oro-claro); }
+    .catering { font-family: 'Great Vibes', cursive; font-size: 158px; line-height: 1; margin-top: 6px; white-space: nowrap; }
+    .cocinadas { font-family: 'Great Vibes', cursive; font-size: 54px; color: var(--oro-claro); margin-top: -2px; }
+    .mena { font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: 136px; line-height: 1.05; letter-spacing: .04em; margin-top: -4px; }
+    .filete { display: flex; align-items: center; gap: 18px; justify-content: center; margin: 6px auto 0; width: 760px; }
+    .filete::before, .filete::after { content: ""; flex: 1; height: 3px; background: linear-gradient(90deg, transparent, var(--oro)); }
+    .filete::after { transform: scaleX(-1); }
+    .filete span { width: 18px; height: 18px; background: var(--oro); transform: rotate(45deg); }
+
+    /* Cinta */
+    .cinta { position: absolute; top: 636px; left: 50%; transform: translateX(-50%); width: 820px; text-align: center; }
+    .cinta .cuerpo { position: relative; z-index: 2; padding: 14px 30px 16px; background: linear-gradient(180deg, #a5162d, #7c0d20);
+        border-top: 3px solid var(--oro); border-bottom: 3px solid var(--oro); box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+    .cinta .cuerpo::before, .cinta .cuerpo::after { content: ""; position: absolute; top: 18px; width: 90px; height: 100%;
+        background: linear-gradient(180deg, #7c0d20, #55091a); z-index: -1; border-top: 3px solid var(--oro); border-bottom: 3px solid var(--oro); }
+    .cinta .cuerpo::before { left: -62px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 28% 50%); }
+    .cinta .cuerpo::after { right: -62px; clip-path: polygon(0 0, 100% 0, 72% 50%, 100% 100%, 0 100%); }
+    .cinta small { display: block; font-style: italic; font-weight: 600; font-size: 32px; color: var(--oro-claro); }
+    .cinta strong { display: block; font-family: 'Great Vibes', cursive; font-weight: 400; font-size: 92px; line-height: 1.1; white-space: nowrap; }
+
+    /* Tarjeta con la lista */
+    .lista { position: absolute; top: 846px; left: 50%; transform: translateX(-50%); width: 880px; height: 690px; padding: 30px 54px;
+        background: radial-gradient(circle at 50% 0%, #fffaf0, var(--crema) 70%, #efdcb2);
+        border: 3px solid var(--oro); border-radius: 8px; box-shadow: 0 0 0 8px rgba(217, 169, 63, .25), 0 22px 40px rgba(0, 0, 0, .5);
+        color: #4a0a16; }
+    .lista::before { content: ""; position: absolute; inset: 11px; border: 1.5px solid rgba(154, 106, 23, .7); border-radius: 4px; pointer-events: none; }
+    .lista ul { list-style: none; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+    .lista li { display: flex; align-items: baseline; gap: 14px; }
+    .lista .nombre { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 38px; line-height: 1.05; }
+    .lista .nombre small { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 27px; color: #8a5a14; margin-top: 0; }
+    .lista .puntos { flex: 1; border-bottom: 4px dotted rgba(154, 106, 23, .6); transform: translateY(-9px); min-width: 30px; }
+    .lista .precio { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 50px; color: #8a0f26; white-space: nowrap; }
+    .lista .precio i { font-style: normal; font-size: 34px; vertical-align: 12px; margin-right: 3px; color: #a67a22; }
+
+    /* Pie */
+    .pie { position: absolute; left: 0; right: 0; bottom: 52px; text-align: center; }
+    .pie .reserva { font-style: italic; font-weight: 600; font-size: 36px; color: var(--oro-claro); }
+    .pie .consultas { display: inline-flex; align-items: center; gap: 22px; margin-top: 12px; padding: 14px 44px 14px 18px;
+        background: linear-gradient(180deg, #fff5d6, #f1d58d); border: 3px solid var(--oro); border-radius: 80px; color: #5a0b19; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); }
+    .pie .wsp { width: 78px; height: 78px; border-radius: 50%; background: #6b0d1d; display: grid; place-items: center; }
+    .pie .consultas small { display: block; text-align: left; font-style: italic; font-weight: 700; font-size: 30px; line-height: 1; }
+    .pie .consultas b { display: block; font-family: 'Playfair Display', serif; font-weight: 800; font-size: 66px; line-height: 1.05; letter-spacing: .02em; }
+    .pie .felices { font-family: 'Great Vibes', cursive; font-size: 74px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <radialGradient id="bola" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".45" stop-color="#c0182f"/><stop offset="1" stop-color="#5e0714"/></radialGradient>
+        <radialGradient id="bolaoro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#d9a93f"/><stop offset="1" stop-color="#7a5210"/></radialGradient>
+        <linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7a43"/><stop offset="1" stop-color="#0f3d22"/></linearGradient>
+        <radialGradient id="baya" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff7d7d"/><stop offset="1" stop-color="#a30d24"/></radialGradient>
+
+        <!-- Rama de acebo: hojas y bayas -->
+        <g id="acebo">
+            <g transform="rotate(-38)"><path d="M0 0 C 26 -34 78 -36 110 0 C 78 36 26 34 0 0Z" fill="url(#hoja)" stroke="#bcd98a" stroke-width="1.5"/><path d="M6 0 L100 0" stroke="#a7cf7a" stroke-width="2"/></g>
+            <g transform="rotate(38)"><path d="M0 0 C 26 -34 78 -36 110 0 C 78 36 26 34 0 0Z" fill="url(#hoja)" stroke="#bcd98a" stroke-width="1.5"/><path d="M6 0 L100 0" stroke="#a7cf7a" stroke-width="2"/></g>
+            <g transform="rotate(0)"><path d="M0 0 C 30 -38 90 -40 128 0 C 90 40 30 38 0 0Z" fill="url(#hoja)" stroke="#bcd98a" stroke-width="1.5"/><path d="M6 0 L118 0" stroke="#a7cf7a" stroke-width="2"/></g>
+            <circle cx="6" cy="-8" r="15" fill="url(#baya)"/><circle cx="-8" cy="10" r="15" fill="url(#baya)"/><circle cx="14" cy="12" r="15" fill="url(#baya)"/>
+        </g>
+        <!-- Pino: ramita con agujas -->
+        <g id="pino">
+            <path d="M0 0 L260 0" stroke="#3d2a14" stroke-width="7" stroke-linecap="round"/>
+            <g stroke="#1f5c34" stroke-width="7" stroke-linecap="round">
+                <path d="M30 0 L52 -44M30 0 L52 44M70 0 L96 -52M70 0 L96 52M112 0 L140 -56M112 0 L140 56M154 0 L182 -50M154 0 L182 50M196 0 L222 -42M196 0 L222 42M236 0 L256 -30M236 0 L256 30"/>
+            </g>
+            <g stroke="#2f7a43" stroke-width="4" stroke-linecap="round">
+                <path d="M30 0 L66 -34M30 0 L66 34M70 0 L112 -42M70 0 L112 42M112 0 L156 -44M112 0 L156 44M154 0 L196 -40M154 0 L196 40"/>
+            </g>
+        </g>
+    </defs>
+</svg>
+
+<div class="fondo"></div>
+<div class="luces">
+    <i style="left:60px;top:560px;width:120px;height:120px;opacity:.35"></i>
+    <i style="left:880px;top:420px;width:150px;height:150px;opacity:.28"></i>
+    <i style="left:20px;top:1180px;width:150px;height:150px;opacity:.3"></i>
+    <i style="left:920px;top:1500px;width:130px;height:130px;opacity:.3"></i>
+    <i style="left:760px;top:1750px;width:90px;height:90px;opacity:.35"></i>
+    <span class="estrella" style="left:104px;top:600px"></span>
+    <span class="estrella" style="left:960px;top:640px;width:18px;height:18px"></span>
+    <span class="estrella" style="left:70px;top:1210px;width:20px;height:20px"></span>
+    <span class="estrella" style="left:985px;top:1250px"></span>
+    <span class="estrella" style="left:150px;top:1750px;width:18px;height:18px"></span>
+    <span class="estrella" style="left:880px;top:300px;width:20px;height:20px"></span>
+</div>
+<div class="marco"></div>
+
+<!-- Ramas y acebo en las esquinas -->
+<svg class="adorno" style="left:-40px;top:-30px" width="460" height="330" viewBox="0 0 460 330">
+    <g transform="translate(20 40) rotate(22)"><use href="#pino"/></g>
+    <g transform="translate(20 110) rotate(52) scale(.85)"><use href="#pino"/></g>
+    <g transform="translate(120 70) rotate(18) scale(.7)"><use href="#acebo"/></g>
+    <!-- bolas colgando -->
+    <line x1="210" y1="0" x2="210" y2="130" stroke="#d9a93f" stroke-width="3"/>
+    <rect x="198" y="126" width="24" height="16" rx="4" fill="#d9a93f"/>
+    <circle cx="210" cy="192" r="52" fill="url(#bola)"/>
+    <path d="M178 160 q 30 -22 60 -4" stroke="rgba(255,255,255,.55)" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <line x1="320" y1="0" x2="320" y2="60" stroke="#d9a93f" stroke-width="3"/>
+    <rect x="310" y="56" width="20" height="14" rx="4" fill="#d9a93f"/>
+    <circle cx="320" cy="108" r="38" fill="url(#bolaoro)"/>
+</svg>
+<svg class="adorno" style="right:-40px;top:-30px;transform:scaleX(-1)" width="460" height="330" viewBox="0 0 460 330">
+    <g transform="translate(20 40) rotate(22)"><use href="#pino"/></g>
+    <g transform="translate(20 110) rotate(52) scale(.85)"><use href="#pino"/></g>
+    <g transform="translate(120 70) rotate(18) scale(.7)"><use href="#acebo"/></g>
+    <line x1="210" y1="0" x2="210" y2="90" stroke="#d9a93f" stroke-width="3"/>
+    <rect x="198" y="86" width="24" height="16" rx="4" fill="#d9a93f"/>
+    <circle cx="210" cy="148" r="46" fill="url(#bolaoro)"/>
+    <line x1="320" y1="0" x2="320" y2="150" stroke="#d9a93f" stroke-width="3"/>
+    <rect x="308" y="146" width="24" height="16" rx="4" fill="#d9a93f"/>
+    <circle cx="320" cy="214" r="54" fill="url(#bola)"/>
+    <path d="M286 182 q 30 -24 62 -4" stroke="rgba(255,255,255,.55)" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
+<svg class="adorno" style="left:-30px;bottom:-30px;transform:scaleY(-1)" width="380" height="260" viewBox="0 0 380 260">
+    <g transform="translate(20 60) rotate(14)"><use href="#pino"/></g>
+    <g transform="translate(50 150) rotate(-10) scale(.8) "><use href="#pino"/></g>
+    <g transform="translate(150 80) rotate(10) scale(.75)"><use href="#acebo"/></g>
+</svg>
+<svg class="adorno" style="right:-30px;bottom:-30px;transform:scale(-1,-1)" width="380" height="260" viewBox="0 0 380 260">
+    <g transform="translate(20 60) rotate(14)"><use href="#pino"/></g>
+    <g transform="translate(50 150) rotate(-10) scale(.8) "><use href="#pino"/></g>
+    <g transform="translate(150 80) rotate(10) scale(.75)"><use href="#acebo"/></g>
+</svg>
+
+<div class="cabecera">
+    <div class="intro">No te pierdas de disfrutar<br>las delicias que te ofrece</div>
+    <div class="catering oro">Catering Liliana</div>
+    <div class="cocinadas">cocinadas por Héctor</div>
+    <div class="mena oro">MENA</div>
+    <div class="filete"><span></span></div>
+</div>
+
+<div class="cinta">
+    <div class="cuerpo">
+        <small>Reservá tu comida para</small>
+        <strong class="oro">Navidad y Año Nuevo</strong>
+    </div>
+</div>
+
+<div class="lista">
+    <ul>
+        <li><span class="nombre">Vitel toné<small>el kilo</small></span><span class="puntos"></span><span class="precio"><i>$</i>45.000</span></li>
+        <li><span class="nombre">Matambre arrollado</span><span class="puntos"></span><span class="precio"><i>$</i>70.000</span></li>
+        <li><span class="nombre">Arrollado de pollo</span><span class="puntos"></span><span class="precio"><i>$</i>40.000</span></li>
+        <li><span class="nombre">Lengua a la vinagreta</span><span class="puntos"></span><span class="precio"><i>$</i>45.000</span></li>
+        <li><span class="nombre">Lechón<small>el kilo</small></span><span class="puntos"></span><span class="precio"><i>$</i>70.000</span></li>
+        <li><span class="nombre">Pollo con papas fritas</span><span class="puntos"></span><span class="precio"><i>$</i>25.000</span></li>
+        <li><span class="nombre">Pernil<small>la porción</small></span><span class="puntos"></span><span class="precio"><i>$</i>14.000</span></li>
+        <li><span class="nombre">Tabla de fiambres<small>para 3 personas</small></span><span class="puntos"></span><span class="precio"><i>$</i>60.000</span></li>
+    </ul>
+</div>
+
+<div class="pie">
+    <div class="reserva">No te quedes sin tu comida</div>
+    <div class="consultas">
+        <span class="wsp"><svg width="46" height="46" viewBox="0 0 24 24" fill="#f8e3a1"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.5 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.2-3 .8.8-2.9-.2-.3a8.1 8.1 0 0 1 7-12.4zM8.6 7.4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z"/></svg></span>
+        <span><small>Consultas y reservas al</small><b>299 6314312</b></span>
+    </div>
+    <div class="felices oro">Felices Fiestas</div>
+</div>
+</body>
+</html>

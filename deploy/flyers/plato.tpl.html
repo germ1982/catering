@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{{nombre}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Great+Vibes&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --oro-claro: #f8e3a1; --oro: #d9a93f; }
+    html, body { width: 1600px; height: 1200px; background: #2a040c; }
+    body { position: relative; overflow: hidden; font-family: 'Cormorant Garamond', serif; color: var(--oro-claro); text-align: center; }
+    .fondo { position: absolute; inset: 0; background:
+        radial-gradient(circle at 50% 18%, rgba(255, 214, 120, .30), transparent 40%),
+        radial-gradient(circle at 8% 90%, rgba(214, 60, 60, .30), transparent 40%),
+        radial-gradient(circle at 95% 80%, rgba(214, 60, 60, .30), transparent 40%),
+        linear-gradient(180deg, #7d1024 0%, #55091a 50%, #2e030b 100%); }
+    .estrella { position: absolute; width: 28px; height: 28px; background: #ffe9a8; opacity: .85;
+        clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+    .marco { position: absolute; inset: 30px; border: 3px solid var(--oro); box-shadow: inset 0 0 0 12px rgba(0,0,0,0), inset 0 0 0 15px rgba(217, 169, 63, .35); }
+    .oro { background: linear-gradient(180deg, #fff6cf 0%, #f0c95c 38%, #b8801f 56%, #f6df93 80%, #d9a93f 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .55)); }
+    svg.adorno { position: absolute; }
+
+    .contenido { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 70px 150px 60px; }
+    .reserva { font-style: italic; font-weight: 600; font-size: 42px; }
+    .navidad { font-family: 'Great Vibes', cursive; font-size: 100px; line-height: 1.05; }
+    .cloche { margin: 4px 0 -2px; }
+    .nombre { font-family: 'Great Vibes', cursive; font-size: {{tamano}}px; line-height: 1.08; white-space: nowrap; padding: 0 20px; }
+    .filete { display: flex; align-items: center; gap: 20px; width: 760px; margin: 6px 0 12px; }
+    .filete::before, .filete::after { content: ""; flex: 1; height: 3px; background: linear-gradient(90deg, transparent, var(--oro)); }
+    .filete::after { transform: scaleX(-1); }
+    .filete span { width: 16px; height: 16px; background: var(--oro); transform: rotate(45deg); }
+    .precio { display: inline-flex; flex-direction: column; align-items: center; padding: 8px 70px 12px; background: linear-gradient(180deg, #fff5d6, #f1d58d);
+        border: 3px solid var(--oro); border-radius: 22px; color: #6b0d1d; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+    .precio b { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 118px; line-height: 1.05; }
+    .precio b i { font-style: normal; font-size: 70px; vertical-align: 26px; margin-right: 6px; color: #a67a22; }
+    .precio small { font-style: italic; font-weight: 700; font-size: 38px; margin-top: -8px; color: #7a1a2a; }
+    .sin-esp { min-height: 0; }
+    .pie { margin-top: 26px; }
+    .pie .no { font-style: italic; font-weight: 600; font-size: 38px; }
+    .consultas { display: inline-flex; align-items: center; gap: 20px; margin-top: 8px; padding: 10px 40px 10px 14px; background: rgba(0, 0, 0, .25); border: 2px solid var(--oro); border-radius: 70px; }
+    .consultas .wsp { width: 62px; height: 62px; border-radius: 50%; background: #1faf55; display: grid; place-items: center; }
+    .consultas small { font-style: italic; font-weight: 600; font-size: 32px; }
+    .consultas b { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 50px; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+    <radialGradient id="bola" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff8a8a"/><stop offset=".45" stop-color="#c0182f"/><stop offset="1" stop-color="#5e0714"/></radialGradient>
+    <radialGradient id="bolaoro" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff3bd"/><stop offset=".5" stop-color="#d9a93f"/><stop offset="1" stop-color="#7a5210"/></radialGradient>
+    <linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7a43"/><stop offset="1" stop-color="#0f3d22"/></linearGradient>
+    <radialGradient id="baya" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff7d7d"/><stop offset="1" stop-color="#a30d24"/></radialGradient>
+    <linearGradient id="orocampana" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#d9a93f"/><stop offset="1" stop-color="#8d6118"/></linearGradient>
+    <g id="acebo">
+        <g transform="rotate(-38)"><path d="M0 0 C 26 -34 78 -36 110 0 C 78 36 26 34 0 0Z" fill="url(#hoja)" stroke="#bcd98a" stroke-width="1.5"/><path d="M6 0 L100 0" stroke="#a7cf7a" stroke-width="2"/></g>
+        <g transform="rotate(38)"><path d="M0 0 C 26 -34 78 -36 110 0 C 78 36 26 34 0 0Z" fill="url(#hoja)" stroke="#bcd98a" stroke-width="1.5"/><path d="M6 0 L100 0" stroke="#a7cf7a" stroke-width="2"/></g>
+        <g><path d="M0 0 C 30 -38 90 -40 128 0 C 90 40 30 38 0 0Z" fill="url(#hoja)" stroke="#bcd98a" stroke-width="1.5"/><path d="M6 0 L118 0" stroke="#a7cf7a" stroke-width="2"/></g>
+        <circle cx="6" cy="-8" r="15" fill="url(#baya)"/><circle cx="-8" cy="10" r="15" fill="url(#baya)"/><circle cx="14" cy="12" r="15" fill="url(#baya)"/>
+    </g>
+    <g id="pino">
+        <path d="M0 0 L260 0" stroke="#3d2a14" stroke-width="7" stroke-linecap="round"/>
+        <g stroke="#1f5c34" stroke-width="7" stroke-linecap="round"><path d="M30 0 L52 -44M30 0 L52 44M70 0 L96 -52M70 0 L96 52M112 0 L140 -56M112 0 L140 56M154 0 L182 -50M154 0 L182 50M196 0 L222 -42M196 0 L222 42M236 0 L256 -30M236 0 L256 30"/></g>
+        <g stroke="#2f7a43" stroke-width="4" stroke-linecap="round"><path d="M30 0 L66 -34M30 0 L66 34M70 0 L112 -42M70 0 L112 42M112 0 L156 -44M112 0 L156 44M154 0 L196 -40M154 0 L196 40"/></g>
+    </g>
+</defs></svg>
+
+<div class="fondo"></div>
+<span class="estrella" style="left:150px;top:300px"></span>
+<span class="estrella" style="left:1420px;top:340px;width:20px;height:20px"></span>
+<span class="estrella" style="left:120px;top:760px;width:20px;height:20px"></span>
+<span class="estrella" style="left:1450px;top:800px"></span>
+<div class="marco"></div>
+
+<svg class="adorno" style="left:-30px;top:-20px" width="440" height="300" viewBox="0 0 440 300">
+    <g transform="translate(20 40) rotate(22)"><use href="#pino"/></g>
+    <g transform="translate(20 110) rotate(52) scale(.85)"><use href="#pino"/></g>
+    <g transform="translate(120 70) rotate(18) scale(.7)"><use href="#acebo"/></g>
+    <line x1="260" y1="0" x2="260" y2="90" stroke="#d9a93f" stroke-width="3"/><rect x="248" y="86" width="24" height="16" rx="4" fill="#d9a93f"/>
+    <circle cx="260" cy="150" r="48" fill="url(#bola)"/><path d="M230 120 q 28 -22 56 -4" stroke="rgba(255,255,255,.55)" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
+<svg class="adorno" style="right:-30px;top:-20px;transform:scaleX(-1)" width="440" height="300" viewBox="0 0 440 300">
+    <g transform="translate(20 40) rotate(22)"><use href="#pino"/></g>
+    <g transform="translate(20 110) rotate(52) scale(.85)"><use href="#pino"/></g>
+    <g transform="translate(120 70) rotate(18) scale(.7)"><use href="#acebo"/></g>
+    <line x1="260" y1="0" x2="260" y2="60" stroke="#d9a93f" stroke-width="3"/><rect x="250" y="56" width="20" height="14" rx="4" fill="#d9a93f"/>
+    <circle cx="260" cy="110" r="40" fill="url(#bolaoro)"/>
+</svg>
+<svg class="adorno" style="left:-20px;bottom:-20px;transform:scaleY(-1)" width="380" height="240" viewBox="0 0 380 240">
+    <g transform="translate(20 60) rotate(14)"><use href="#pino"/></g>
+    <g transform="translate(150 80) rotate(10) scale(.75)"><use href="#acebo"/></g>
+</svg>
+<svg class="adorno" style="right:-20px;bottom:-20px;transform:scale(-1,-1)" width="380" height="240" viewBox="0 0 380 240">
+    <g transform="translate(20 60) rotate(14)"><use href="#pino"/></g>
+    <g transform="translate(150 80) rotate(10) scale(.75)"><use href="#acebo"/></g>
+</svg>
+
+<div class="contenido">
+    <div class="reserva">Reservá tu comida para</div>
+    <div class="navidad oro">Navidad y Año Nuevo</div>
+    <svg class="cloche" width="120" height="86" viewBox="0 0 120 86" fill="none">
+        <circle cx="60" cy="10" r="7" fill="url(#orocampana)"/>
+        <path d="M14 66 C 14 30 34 18 60 18 C 86 18 106 30 106 66 Z" fill="url(#orocampana)"/>
+        <path d="M30 52 C 32 38 42 30 54 28" stroke="rgba(255,255,255,.7)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="4" y="66" width="112" height="9" rx="4.5" fill="url(#orocampana)"/>
+    </svg>
+    <div class="nombre oro">{{nombre}}</div>
+    <div class="filete"><span></span></div>
+    <div class="precio"><b><i>$</i>{{precio}}</b>{{unidad}}</div>
+    <div class="pie">
+        <div class="no">No te quedes sin tu comida</div>
+        <div class="consultas">
+            <span class="wsp"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.5 5 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.2-3 .8.8-2.9-.2-.3a8.1 8.1 0 0 1 7-12.4zM8.6 7.4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 4 2.2.9 2.7.7 3.2.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5z"/></svg></span>
+            <small>Consultas y reservas al</small><b>299 6314312</b>
+        </div>
+    </div>
+</div>
+</body>
+</html>
