@@ -348,6 +348,9 @@ class DestinoFtp extends Destino
         @ftp_login($this->ftp, $this->s['ftp_usuario'] ?? '', $this->s['ftp_clave'] ?? '')
             || throw new RuntimeException('usuario o contraseña de FTP incorrectos');
         ftp_pasv($this->ftp, true);
+        // Cuando la conexión de datos se cuelga (pasa seguido en InfinityFree), mejor cortar a los 12 s y reintentar
+        // que esperar los 90 s de siempre
+        ftp_set_option($this->ftp, FTP_TIMEOUT_SEC, 12);
         $this->carpetas = [];
     }
 
@@ -371,13 +374,13 @@ class DestinoFtp extends Destino
     public function subir(string $local, string $remoto): void
     {
         $ruta = $this->ruta($remoto);
-        for ($intento = 1; $intento <= 3; $intento++) {
+        for ($intento = 1; $intento <= 8; $intento++) {
             $this->crearCarpetas(dirname($ruta));
             // Se da por subido solo si en el servidor quedó del mismo tamaño (a veces el corte deja el archivo vacío)
             if (@ftp_put($this->ftp, $ruta, $local, FTP_BINARY) && @ftp_size($this->ftp, $ruta) === filesize($local)) {
                 return;
             }
-            sleep($intento);   // InfinityFree a veces corta: se reconecta y reintenta
+            sleep(1);   // InfinityFree a veces corta: se reconecta y reintenta
             @ftp_close($this->ftp);
             $this->conectar();
             // Un corte deja el archivo a medio subir y bloqueado ("Permission denied"): se borra y se sube de nuevo
