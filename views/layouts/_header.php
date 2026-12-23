@@ -19,6 +19,10 @@ foreach (Seccion::todas() as $clave => $s) {
     if (!$s->visible || in_array($clave, ['pasos', 'proximos'], true)) {
         continue;
     }
+    // Sin fotos, la galería no se muestra en el menú (se carga desde el panel)
+    if ($clave === 'galeria' && !\app\models\Foto::find()->exists()) {
+        continue;
+    }
     $tarjetas = Yii::$app->params['secciones'][$clave] ?? null;
     $menu[] = [
         $tarjetas['nombre'] ?? ($otras[$clave] ?? $s->titulo),
