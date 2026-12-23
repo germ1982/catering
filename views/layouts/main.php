@@ -31,7 +31,8 @@ foreach ($conFuentes as $t) {
 
 // Vista previa al compartir el link (WhatsApp, Facebook...): etiquetas Open Graph
 $og = $this->params['og'] ?? [];
-$imagen = $og['image'] ?? ($sitio->logo ? Fotos::urlAbsoluta($sitio->logo) : null);
+$fotoNosotros = \app\models\Seccion::porClave('nosotros')->imagen;
+$imagen = $og['image'] ?? (($fotoNosotros ?: $sitio->logo) ? Fotos::urlAbsoluta($fotoNosotros ?: $sitio->logo) : null);
 $ogDatos = [
     'og:site_name' => $sitio->nombre,
     'og:locale' => 'es_AR',

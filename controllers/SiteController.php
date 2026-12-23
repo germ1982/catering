@@ -113,7 +113,8 @@ class SiteController extends Controller
         $datos = [
             'titulo' => $sitio->nombre,
             'descripcion' => $sitio->descripcion ?: ($sitio->eslogan ?: $sitio->nombre),
-            'imagen' => $banner->imagen ?? $sitio->logo,
+            // La foto de «Nosotros»; si no tiene, el primer banner o el logo
+            'imagen' => Seccion::porClave('nosotros')->imagen ?: ($banner->imagen ?? $sitio->logo),
             'destino' => Url::home(true),
         ];
         if ($id !== null) {

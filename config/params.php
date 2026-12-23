@@ -15,7 +15,7 @@ return [
     'secciones' => [
         'comidas' => ['nombre' => 'Comidas', 'icono' => 'bi-egg-fried', 'formato' => 'carta', 'pedido' => true, 'boton' => 'Pedir por WhatsApp'],
         'servicios' => ['nombre' => 'Servicios', 'icono' => 'bi-stars', 'formato' => 'filas', 'pedido' => false, 'boton' => 'Consultar por WhatsApp'],
-        'eventos' => ['nombre' => 'Eventos', 'icono' => 'bi-balloon-heart', 'formato' => 'mosaico', 'pedido' => false, 'boton' => 'Consultar fecha'],
+        'eventos' => ['nombre' => 'Eventos', 'icono' => 'bi-balloon-heart', 'formato' => 'filas', 'pedido' => false, 'boton' => 'Consultar fecha'],
         'alquiler' => ['nombre' => 'Alquiler', 'icono' => 'bi-box-seam', 'formato' => 'carta', 'pedido' => false, 'boton' => 'Consultar disponibilidad'],
         'bebidas' => ['nombre' => 'Bebidas', 'icono' => 'bi-cup-straw', 'formato' => 'carta', 'pedido' => false, 'boton' => 'Consultar por WhatsApp'],
     ],
