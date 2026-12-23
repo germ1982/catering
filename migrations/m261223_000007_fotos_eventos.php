@@ -29,8 +29,8 @@ class m261223_000007_fotos_eventos extends Migration
             if (!$ids) {
                 continue;
             }
-            $ruta = __DIR__ . "/eventos/$archivo.jpg";
-            $subida = new UploadedFile(['name' => "$archivo.jpg", 'tempName' => $ruta, 'type' => 'image/jpeg', 'size' => filesize($ruta), 'error' => UPLOAD_ERR_OK]);
+            $ruta = __DIR__ . "/eventos/{$archivo}_2.jpg";
+            $subida = new UploadedFile(['name' => "{$archivo}_2.jpg",'tempName' => $ruta, 'type' => 'image/jpeg', 'size' => filesize($ruta), 'error' => UPLOAD_ERR_OK]);
             $guardadas = Fotos::guardar($subida, 'item');
             if (!is_array($guardadas)) {
                 continue;

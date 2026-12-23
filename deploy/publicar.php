@@ -129,9 +129,14 @@ function publicar(string $nombre, array $s, array $archivos, bool $simular, bool
     $destino = Destino::abrir($s);
     $n = 0;
     foreach ($cambiados as $ruta => $hash) {
-        $destino->subir(RAIZ . '/' . $ruta, $ruta);
+        try {
+            $destino->subir(RAIZ . '/' . $ruta, $ruta);
+        } catch (RuntimeException $e) {
+            guardarEstado($estadoArchivo, $subidos, $estado);   // lo ya subido queda anotado: la próxima sigue desde acá
+            throw $e;
+        }
         $subidos[$ruta] = $hash;
-        if (++$n % 50 === 0) {   // se guarda de a poco: si se corta, la próxima sigue desde acá
+        if (++$n % 10 === 0) {
             guardarEstado($estadoArchivo, $subidos, $estado);
             echo "  {$n}/" . count($cambiados) . "\n";
         }
@@ -368,7 +373,8 @@ class DestinoFtp extends Destino
         $ruta = $this->ruta($remoto);
         for ($intento = 1; $intento <= 3; $intento++) {
             $this->crearCarpetas(dirname($ruta));
-            if (@ftp_put($this->ftp, $ruta, $local, FTP_BINARY)) {
+            // Se da por subido solo si en el servidor quedó del mismo tamaño (a veces el corte deja el archivo vacío)
+            if (@ftp_put($this->ftp, $ruta, $local, FTP_BINARY) && @ftp_size($this->ftp, $ruta) === filesize($local)) {
                 return;
             }
             sleep($intento);   // InfinityFree a veces corta: se reconecta y reintenta
