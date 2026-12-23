@@ -17,7 +17,7 @@ return [
         'servicios' => ['nombre' => 'Servicios', 'icono' => 'bi-stars', 'formato' => 'filas', 'pedido' => false, 'boton' => 'Consultar por WhatsApp'],
         'eventos' => ['nombre' => 'Eventos', 'icono' => 'bi-balloon-heart', 'formato' => 'mosaico', 'pedido' => false, 'boton' => 'Consultar fecha'],
         'alquiler' => ['nombre' => 'Alquiler', 'icono' => 'bi-box-seam', 'formato' => 'carta', 'pedido' => false, 'boton' => 'Consultar disponibilidad'],
-        'bebidas' => ['nombre' => 'Bebidas', 'icono' => 'bi-cup-straw', 'formato' => 'carta', 'pedido' => true, 'boton' => 'Pedir por WhatsApp'],
+        'bebidas' => ['nombre' => 'Bebidas', 'icono' => 'bi-cup-straw', 'formato' => 'carta', 'pedido' => false, 'boton' => 'Consultar por WhatsApp'],
     ],
 
     // Estilos del sitio: se elige uno en el panel y lo ven todos los visitantes.
